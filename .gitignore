@@ -46,6 +46,10 @@ output/
 *.json
 *.jsonl
 
+# Allow example files
+!examples/*.csv
+!examples/*.json
+
 # Cache
 .cache/
 *.db
