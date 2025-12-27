@@ -63,9 +63,14 @@ async def root():
 
 if __name__ == "__main__":
     import uvicorn
+    import os
+
+    # Use PORT from environment (for Render, Railway, etc.) or fall back to settings
+    port = int(os.environ.get("PORT", settings.API_PORT))
+
     uvicorn.run(
         app,
         host=settings.API_HOST,
-        port=settings.API_PORT,
+        port=port,
         workers=settings.API_WORKERS
     )

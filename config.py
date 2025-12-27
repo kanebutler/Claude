@@ -76,10 +76,22 @@ def get_settings() -> Settings:
 
 def create_output_dir():
     """Create output directory if it doesn't exist."""
-    os.makedirs(settings.OUTPUT_DIRECTORY, exist_ok=True)
+    try:
+        os.makedirs(settings.OUTPUT_DIRECTORY, exist_ok=True)
+    except (PermissionError, OSError) as e:
+        # If we can't create the directory (e.g., read-only filesystem),
+        # just log a warning and continue
+        import logging
+        logging.warning(f"Could not create output directory: {e}")
 
 
 def create_cache_dir():
     """Create cache directory if it doesn't exist."""
     if settings.ENABLE_CACHE:
-        os.makedirs(settings.CACHE_DIR, exist_ok=True)
+        try:
+            os.makedirs(settings.CACHE_DIR, exist_ok=True)
+        except (PermissionError, OSError) as e:
+            # If we can't create the directory, disable caching
+            import logging
+            logging.warning(f"Could not create cache directory: {e}. Caching disabled.")
+            settings.ENABLE_CACHE = False
