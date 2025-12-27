@@ -1,0 +1,23 @@
+# Netlify Build Configuration
+
+# This file tells Netlify how to build and deploy the application
+
+[build]
+  # Base directory for the build
+  base = "/"
+
+  # Command to build the application (optional for this project)
+  command = "echo 'No build required'"
+
+  # Directory to publish (not applicable for this project)
+  publish = "."
+
+[build.environment]
+  # Python version is set in runtime.txt
+  PYTHON_VERSION = "3.11"
+
+# Note: This scraper is designed to run locally or in Docker
+# It's not a web application that should be deployed to Netlify
+# For deployment, use:
+# - Docker: docker-compose up
+# - VM/Server: Install dependencies and run the API/Web UI
