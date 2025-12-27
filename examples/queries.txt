@@ -1,0 +1,13 @@
+# Example search queries
+# Format: query|location
+
+restaurants|New York, NY
+hotels|Los Angeles, CA
+coffee shops|Seattle, WA
+gyms|Miami, FL
+dentists|Chicago, IL
+pizza|Brooklyn, NY
+sushi|San Francisco, CA
+barbershops|Houston, TX
+yoga studios|Austin, TX
+bookstores|Portland, OR
