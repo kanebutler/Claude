@@ -1,0 +1,30 @@
+services:
+  # FastAPI Backend
+  - type: web
+    name: gmaps-scraper-api
+    env: python
+    region: oregon
+    plan: free
+    branch: claude/google-maps-scraper-l8MSI
+    buildCommand: pip install --upgrade pip setuptools wheel && pip install -r requirements.txt
+    startCommand: uvicorn src.api.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: API_HOST
+        value: 0.0.0.0
+      - key: API_PORT
+        sync: false
+
+  # Streamlit Web UI
+  - type: web
+    name: gmaps-scraper-web
+    env: python
+    region: oregon
+    plan: free
+    branch: claude/google-maps-scraper-l8MSI
+    buildCommand: pip install --upgrade pip setuptools wheel && pip install -r requirements.txt
+    startCommand: streamlit run src/web/app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
